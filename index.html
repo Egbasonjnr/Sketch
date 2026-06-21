@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sketch</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Sketch</h1>
+      <button id="btn" type="button" class="btn">New Grid</button>
+    </header>
+    <div class="grid-container" id="gridContainer"></div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const gridContainer = document.getElementById("gridContainer");
+        const newGridButton = document.getElementById("btn");
+        let gridSize = 16;
+        const GRID_GAP = 2;
+
+        function createGrid(size = gridSize) {
+          gridSize = size;
+          console.log("Creating grid:", size, "x", size);
+          gridContainer.innerHTML = "";
+
+          for (let i = 0; i < size * size; i++) {
+            const gridItem = document.createElement("div");
+            gridItem.className = "grid-item";
+            gridItem.style.flex = `0 0 calc((100% - ${(size - 1) * GRID_GAP}px) / ${size})`;
+            gridItem.addEventListener("mouseenter", () => {
+              gridItem.classList.add("trail");
+            });
+            gridContainer.appendChild(gridItem);
+          }
+        }
+
+        function promptNewGrid() {
+          const input = prompt(
+            "Enter squares per side for the new grid (max 100):",
+            gridSize,
+          );
+          if (input === null) return;
+
+          const newSize = Number(input);
+          if (!Number.isInteger(newSize) || newSize < 1 || newSize > 100) {
+            alert("Please enter a whole number between 1 and 100.");
+            return;
+          }
+
+          createGrid(newSize);
+        }
+
+        newGridButton.addEventListener("click", promptNewGrid);
+        createGrid();
+      });
+    </script>
+  </body>
+</html>
